@@ -1,0 +1,2300 @@
+{
+  "meta": {
+    "title": "红舞鞋",
+    "author": "苍狼",
+    "version": "2.0.0",
+    "description": "暴雨之夜，深山别墅，五个陌生人围坐在红烛前。一场名为「红舞鞋」的海龟汤推理游戏，正在将你的记忆一片片撕碎。这不是解谜——这是你早已写好的惩罚。",
+    "ambient": "rain",
+    "cover": {
+      "label": "红舞鞋",
+      "tagline": "暴雨之夜，你推开了不该推开的那扇门。"
+    },
+    "variableName": "灼见",
+    "initialVariable": 15
+  },
+  "startNodeId": "start",
+  "variables": {
+    "revealed_layers": 0,
+    "asked_critical": false,
+    "path_attitude": "neutral"
+  },
+  "achievements": {
+    "first_choice": {
+      "title": "第一个决定",
+      "description": "在红烛前做出你的第一个选择。"
+    },
+    "seeker_3": {
+      "title": "剥洋葱的人",
+      "description": "揭开至少三层真相。"
+    },
+    "seeker_6": {
+      "title": "追光者",
+      "description": "揭开至少六层真相。"
+    },
+    "all_ten": {
+      "title": "十层之下",
+      "description": "揭开全部十层真相。"
+    },
+    "the_scientist": {
+      "title": "理性主义的堡垒",
+      "description": "面对无法言说的真相，依然紧握科学的盾牌。"
+    },
+    "echo_chamber": {
+      "title": "第1000次",
+      "description": "完成游戏，到达任一结局。"
+    },
+    "deepest_dark": {
+      "title": "共犯关系",
+      "description": "你接纳了内心最深的黑暗。"
+    },
+    "the_escape": {
+      "title": "逃避专家",
+      "description": "拒绝面对，也是一种选择。"
+    },
+    "crack_in_the_wall": {
+      "title": "裂缝中的光",
+      "description": "在永恒轮回中发现了一道裂缝。"
+    },
+    "true_sight": {
+      "title": "灼见",
+      "description": "看见了全部真相，承受了全部重量。"
+    }
+  },
+  "nodes": {
+    "start": {
+      "chapterTitle": "第一章：暴雨与陌生人",
+      "scene": "废弃别墅大厅",
+      "progress": 2,
+      "ambient": "rain",
+      "segments": [
+        {
+          "speaker": "系统",
+          "text": "深夜十一点半。"
+        },
+        {
+          "text": "暴雨把整座山裹住了。你坐在一张老旧的木椅上，面前是一张圆桌，桌子中央立着一根点燃的红蜡烛。"
+        },
+        {
+          "text": "没有电。窗户被封死了。门也是。"
+        },
+        {
+          "text": "围着圆桌坐着四个人。你一个都不认识。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "观察坐在你对面的瘦高男人",
+          "next": "ch1_observe_people",
+          "changes": {
+            "val": 3,
+            "addFlag": "observed_people"
+          }
+        },
+        {
+          "text": "环顾这间大厅",
+          "next": "ch1_observe_room",
+          "changes": {
+            "val": 2,
+            "addFlag": "observed_room"
+          }
+        }
+      ]
+    },
+    "ch1_observe_people": {
+      "scene": "废弃别墅大厅",
+      "progress": 3,
+      "segments": [
+        {
+          "text": "那个瘦高男人穿着黑色风衣，脸色白得像纸，在烛光下几乎透明。他靠坐在阴影里，嘴角似乎挂着一丝若有若无的笑。"
+        },
+        {
+          "text": "他旁边坐着一个年轻女孩，看起来像是大学生，双臂紧紧抱着自己。另一边是一个戴金丝眼镜的中年男人，手指在桌面上有节奏地敲击。还有一个体格强壮的青年，但他没有看任何人，眼神一直在烛火上漂移。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "我怎么会在这里",
+          "next": "ch1_converge"
+        }
+      ]
+    },
+    "ch1_observe_room": {
+      "scene": "废弃别墅大厅",
+      "progress": 3,
+      "segments": [
+        {
+          "text": "大厅很宽敞，但大部分家具都被搬走了，留下的只有这张圆桌和几把椅子。墙角堆着一些碎瓦砾，天花板的角落有水渍。空气里有霉味和铁锈的味道。"
+        },
+        {
+          "text": "窗户都用木板钉死了，你隐约能听见木板后面雨水砸在玻璃上的声音。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "门锁着",
+          "next": "ch1_converge"
+        }
+      ]
+    },
+    "ch1_converge": {
+      "scene": "废弃别墅大厅",
+      "progress": 5,
+      "segments": [
+        {
+          "text": "你努力回忆自己是怎么到这里的。记忆像蒙了一层大雾——只记得收到一封没有署名的邮件，邀请你参加一场推理游戏，奖金很高。"
+        },
+        {
+          "text": "除此之外，什么都想不起来。"
+        },
+        {
+          "text": "你的双腿隐隐作痛。你不知道为什么。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "问那个男人话",
+          "next": "ch1_q_appears"
+        },
+        {
+          "text": "先看看旁边那个女孩",
+          "next": "ch1_notice_lina"
+        }
+      ]
+    },
+    "ch1_notice_lina": {
+      "scene": "废弃别墅大厅",
+      "progress": 6,
+      "segments": [
+        {
+          "text": "女孩察觉到你的目光，瑟缩了一下。"
+        },
+        {
+          "speaker": "林娜",
+          "text": "林娜。我叫林娜。"
+        },
+        {
+          "text": "她的声音很轻，像是怕被谁听到。"
+        },
+        {
+          "speaker": "林娜",
+          "text": "你……也是收到邮件来的吗？"
+        }
+      ],
+      "choices": [
+        {
+          "text": "是。你也是？",
+          "next": "ch1_lina_yes",
+          "changes": {
+            "val": 2
+          }
+        },
+        {
+          "text": "（点头，不开口）",
+          "next": "ch1_lina_silent",
+          "changes": {
+            "val": -2
+          }
+        }
+      ]
+    },
+    "ch1_lina_yes": {
+      "scene": "废弃别墅大厅",
+      "progress": 7,
+      "segments": [
+        {
+          "text": "她点点头，眼神里有一种说不出的恐惧。"
+        },
+        {
+          "speaker": "林娜",
+          "text": "我本来不想来的……但邮件上说，如果不来会有……"
+        },
+        {
+          "text": "她没说完，像是被自己要说的话吓到了。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "看向那个穿风衣的男人",
+          "next": "ch1_q_appears"
+        }
+      ]
+    },
+    "ch1_lina_silent": {
+      "scene": "废弃别墅大厅",
+      "progress": 7,
+      "segments": [
+        {
+          "text": "她也点了点头，不再说话。但你从她的眼神里看到了什么——同情？还是别的什么？"
+        }
+      ],
+      "choices": [
+        {
+          "text": "看向那个穿风衣的男人",
+          "next": "ch1_q_appears"
+        }
+      ]
+    },
+    "ch1_q_appears": {
+      "scene": "废弃别墅大厅",
+      "progress": 8,
+      "segments": [
+        {
+          "text": "瘦高的男人缓缓开口。他的声音沙哑得像砂纸在磨玻璃。"
+        },
+        {
+          "speaker": "Q",
+          "text": "人都到齐了。"
+        },
+        {
+          "text": "他抬起手，指了指自己。"
+        },
+        {
+          "speaker": "Q",
+          "text": "叫我 Q。今晚的法官。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "法官？这是什么游戏",
+          "next": "ch1_game_rules"
+        },
+        {
+          "text": "我没时间玩什么游戏",
+          "next": "rash_refuse_01",
+          "changes": {
+            "val": -5
+          }
+        }
+      ]
+    },
+    "ch1_game_rules": {
+      "scene": "废弃别墅大厅",
+      "progress": 10,
+      "segments": [
+        {
+          "speaker": "Q",
+          "text": "海龟汤。听过吗？"
+        },
+        {
+          "text": "他没等你回答，自顾自说了下去。"
+        },
+        {
+          "speaker": "Q",
+          "text": "我出题——一个光怪陆离的简短故事。你们提问，我只能回答是、不是、或与此无关。拼凑出完整的真相，就算赢。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "奖金是真的吗",
+          "next": "ch1_prize_question"
+        },
+        {
+          "text": "猜不出来会怎样",
+          "next": "ch1_penalty_question"
+        }
+      ]
+    },
+    "ch1_prize_question": {
+      "scene": "废弃别墅大厅",
+      "progress": 11,
+      "segments": [
+        {
+          "speaker": "Q",
+          "text": "一百万。现金。"
+        },
+        {
+          "text": "他说得很随意，好像一百万不是一个数字，而是一个已经不属于这个世界的词。"
+        },
+        {
+          "speaker": "Q",
+          "text": "前提是——你们能活着拿到。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "什么叫活着拿到",
+          "next": "ch1_penalty_question"
+        }
+      ]
+    },
+    "ch1_penalty_question": {
+      "scene": "废弃别墅大厅",
+      "progress": 12,
+      "segments": [
+        {
+          "speaker": "Q",
+          "text": "这是一碗绝命汤。"
+        },
+        {
+          "text": "他的眼睛在烛光下扫过我们每一个人。"
+        },
+        {
+          "speaker": "Q",
+          "text": "猜不出来，会有惩罚。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "什么惩罚",
+          "next": "ch1_penalty_reveal",
+          "changes": {
+            "val": 3
+          }
+        },
+        {
+          "text": "（沉默，等他继续说）",
+          "next": "ch1_penalty_reveal",
+          "changes": {
+            "val": -2
+          }
+        }
+      ]
+    },
+    "ch1_penalty_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 14,
+      "segments": [
+        {
+          "speaker": "Q",
+          "text": "你的腿在疼。"
+        },
+        {
+          "text": "你猛地一震。他说的没错，你的双腿一直在隐隐作痛——你不明白他怎么知道的。"
+        },
+        {
+          "speaker": "Q",
+          "text": "惩罚不是来自我。来自那些你忘了的事。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（沉默）",
+          "next": "ch1_soup_base"
+        }
+      ]
+    },
+    "ch1_soup_base": {
+      "chapterTitle": "第二章：红舞鞋的汤面",
+      "scene": "废弃别墅大厅",
+      "progress": 18,
+      "ambient": "rain",
+      "segments": [
+        {
+          "text": "Q 低下头，从风衣内袋里取出一张纸，展开。他的声音突然变了，变得不带任何感情，像在念一份档案。"
+        },
+        {
+          "speaker": "Q",
+          "text": "男人非常爱他的女儿。在她八岁生日那天，他送了她一双极美的红色芭蕾舞鞋。"
+        },
+        {
+          "speaker": "Q",
+          "text": "第二天深夜，男人被一阵异响惊醒。他推开女儿的房门，借着月光，他看到女儿正穿着那双红舞鞋在房间里翩翩起舞，脸上带着诡异的微笑。"
+        },
+        {
+          "speaker": "Q",
+          "text": "男人见状，发出了凄厉的惨叫。他没有逃跑——他冲进厨房，拿出一把生锈的消防斧，疯狂地砍断了自己的双腿，失血过多而死。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "这也太极端了……是因为女儿变成鬼了吗",
+          "next": "ch1_game_start",
+          "changes": {
+            "val": 2
+          }
+        },
+        {
+          "text": "（沉默——这故事让你后背发凉）",
+          "next": "ch1_game_start",
+          "changes": {
+            "val": 3
+          }
+        }
+      ]
+    },
+    "ch1_game_start": {
+      "scene": "废弃别墅大厅",
+      "progress": 22,
+      "segments": [
+        {
+          "speaker": "Q",
+          "text": "提问开始。"
+        },
+        {
+          "text": "他的身体微微后仰，隐没在烛光照不到的阴影里。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "男人是不是有精神病，产生了幻觉",
+          "next": "ch2_round1_start",
+          "changes": {
+            "val": 2,
+            "unlockAchievement": "first_choice"
+          }
+        },
+        {
+          "text": "这个故事里有超自然力量吗",
+          "next": "ch2_round1_start",
+          "changes": {
+            "val": 3,
+            "unlockAchievement": "first_choice"
+          }
+        },
+        {
+          "text": "我不想玩这个",
+          "next": "rash_refuse_01",
+          "changes": {
+            "val": -10
+          }
+        }
+      ]
+    },
+    "rash_refuse_01": {
+      "scene": "废弃别墅大厅",
+      "progress": 9,
+      "segments": [
+        {
+          "speaker": "Q",
+          "text": "游戏规则是强制性的。"
+        },
+        {
+          "text": "他的声音没有任何温度。你试图站起来，但双腿像灌了铅一样沉重。"
+        },
+        {
+          "text": "停电了。不是那种慢慢的暗——是一瞬间，整个世界被黑暗吞没。",
+          "effect": "blackout"
+        }
+      ],
+      "choices": [
+        {
+          "text": "开门！",
+          "next": "rash_refuse_02"
+        }
+      ]
+    },
+    "rash_refuse_02": {
+      "scene": "废弃别墅大厅",
+      "progress": 11,
+      "segments": [
+        {
+          "text": "你摸黑冲到门前。门锁着。"
+        },
+        {
+          "text": "你疯狂地拽动门把手。身后传来四个人的呼吸声——他们没动，只是在黑暗中看着你。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "放我出去！",
+          "next": "rash_refuse_03"
+        }
+      ]
+    },
+    "rash_refuse_03": {
+      "scene": "废弃别墅大厅",
+      "progress": 13,
+      "segments": [
+        {
+          "text": "走廊的灯闪了一下。你看到了自己的影子——又长又扭曲，像另一个人。"
+        },
+        {
+          "text": "你开始在走廊里奔跑。但走廊没有尽头。同样的门，同样的墙，同样的黑暗，一遍又一遍。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "……",
+          "next": "rash_refuse_04"
+        }
+      ]
+    },
+    "rash_refuse_04": {
+      "scene": "废弃别墅大厅",
+      "progress": 15,
+      "segments": [
+        {
+          "text": "你终于停下了。你听到自己的呼吸声，混杂着另一个人的脚步声。"
+        },
+        {
+          "text": "那是你自己的脚步声——在反复经过同一个地方时，从不同方向传回来的回声。"
+        },
+        {
+          "text": "不猜也有不猜的轮回。你被困在这里了。"
+        }
+      ],
+      "next": "rash_refuse_ending_pre"
+    },
+    "rash_refuse_ending_pre": {
+      "scene": "废弃别墅大厅",
+      "progress": 17,
+      "segments": [
+        {
+          "text": "黑暗收缩了。你感到自己在下坠。"
+        },
+        {
+          "text": "然后——"
+        },
+        {
+          "text": "深夜十一点半。暴雨裹住了整座山。你坐在一张老旧的木椅上……"
+        },
+        {
+          "text": "一切重新开始。",
+          "effect": "flash"
+        }
+      ],
+      "next": "rash_refuse_ending"
+    },
+    "rash_refuse_ending": {
+      "isEnding": true,
+      "title": "结局：逃避的代价",
+      "type": "RASH ENDING",
+      "progress": 100,
+      "achievement": "the_escape",
+      "description": "你拒绝参与游戏，试图逃离。但这座别墅不会放你离开。",
+      "closing": "讽刺——不猜也有不猜的轮回。死亡在这里，是最不值钱的惩罚。"
+    },
+    "ch2_round1_start": {
+      "chapterTitle": "第三章：第一层——慈父的面具",
+      "scene": "废弃别墅大厅",
+      "progress": 25,
+      "ambient": "rain",
+      "segments": [
+        {
+          "text": "陈飞率先开口，他的声音在这安静的大厅里显得格外响亮。"
+        },
+        {
+          "speaker": "陈飞",
+          "text": "男人是不是患有精神分裂症，产生了幻觉？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        },
+        {
+          "text": "回答简洁得像刀切。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "那女儿是人类吗",
+          "next": "ch2_round1_q2"
+        },
+        {
+          "text": "女儿还活着吗",
+          "next": "ch2_round1_q2"
+        }
+      ]
+    },
+    "ch2_round1_q2": {
+      "scene": "废弃别墅大厅",
+      "progress": 28,
+      "segments": [
+        {
+          "speaker": "赵医生",
+          "text": "女儿是人类吗？"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。"
+        },
+        {
+          "speaker": "赵医生",
+          "text": "还活着吗？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        },
+        {
+          "text": "林娜倒吸一口凉气。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "那跳舞的是鬼魂吗",
+          "next": "ch2_round1_q3",
+          "changes": {
+            "val": 2
+          }
+        },
+        {
+          "text": "这个女孩的死和男人有关吗",
+          "next": "ch2_round1_q3",
+          "changes": {
+            "val": 3
+          }
+        }
+      ]
+    },
+    "ch2_round1_q3": {
+      "scene": "废弃别墅大厅",
+      "progress": 30,
+      "segments": [
+        {
+          "speaker": "林娜",
+          "text": "有超自然现象吗？那跳舞的是鬼魂吗？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。没有任何超自然现象。所有的，都是物理上发生的现实。"
+        },
+        {
+          "text": "这句话让空气变得更冷了。没有鬼，女儿死了，那跳舞的是什么？"
+        }
+      ],
+      "choices": [
+        {
+          "text": "男人之所以恐惧，是因为看到了死去的女儿",
+          "next": "ch2_layer1_reveal"
+        }
+      ]
+    },
+    "ch2_layer1_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 33,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "男人恐惧，是因为看到了死去的女儿在跳舞？"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。"
+        },
+        {
+          "speaker": "你",
+          "text": "女儿的死……和他有关？"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。而且非常重要。"
+        },
+        {
+          "speaker": "赵医生",
+          "text": "男人谋杀了他的女儿。"
+        },
+        {
+          "text": "他说的不是问句。"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。"
+        },
+        {
+          "text": "第一层真相已揭示：慈父即屠夫。那个'非常爱女儿'的男人，亲手杀了她。",
+          "effect": "flash"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（这个'父亲'从一开始就说了谎）",
+          "next": "ch2_round2_start",
+          "changes": {
+            "val": 8,
+            "importantFlag": {
+              "id": "layer1_father_killed",
+              "label": "第一层：慈父即屠夫"
+            },
+            "set": {
+              "revealed_layers": 1
+            }
+          }
+        }
+      ]
+    },
+    "ch2_round2_start": {
+      "chapterTitle": "第四章：第二层——虚假的亲情",
+      "scene": "废弃别墅大厅",
+      "progress": 38,
+      "ambient": "rain",
+      "segments": [
+        {
+          "text": "如果男人是凶手，那汤面里说的'非常爱女儿'是怎么回事？"
+        },
+        {
+          "speaker": "陈飞",
+          "text": "他在伪装对不对？装得好像很爱她？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是伪装。"
+        },
+        {
+          "text": "这个回答让所有人都愣住了。不是伪装，那是什么？"
+        }
+      ],
+      "choices": [
+        {
+          "text": "那女孩……真的是他的亲生女儿吗",
+          "next": "ch2_layer2_reveal",
+          "changes": {
+            "val": 3
+          }
+        },
+        {
+          "text": "男人知道自己杀了女儿吗",
+          "next": "ch2_layer2_reveal",
+          "changes": {
+            "val": 2
+          }
+        }
+      ]
+    },
+    "ch2_layer2_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 42,
+      "segments": [
+        {
+          "speaker": "林娜",
+          "text": "那个女孩……真的是他的亲生女儿吗？",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        },
+        {
+          "text": "他的嘴角咧得更大了，露出了发黄的牙齿。"
+        },
+        {
+          "speaker": "赵医生",
+          "text": "所以，男人是个诱拐犯。他绑架了某个女孩，强迫她扮演女儿，然后出于某种扭曲的心理杀害了她。"
+        },
+        {
+          "speaker": "Q",
+          "text": "完全正确。"
+        },
+        {
+          "text": "第二层真相已揭示：虚假的亲情。那个女孩叫了他八年的'爸爸'，而他不配——他是绑架她的凶手。",
+          "effect": "flash"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（所以那根本不是他的亲生女儿……）",
+          "next": "ch2_round3_start",
+          "changes": {
+            "val": 8,
+            "importantFlag": {
+              "id": "layer2_kidnapped",
+              "label": "第二层：虚假的亲情"
+            },
+            "set": {
+              "revealed_layers": 2
+            }
+          }
+        }
+      ]
+    },
+    "ch2_round3_start": {
+      "chapterTitle": "第五章：第三层——血染的舞鞋",
+      "scene": "废弃别墅大厅",
+      "progress": 48,
+      "ambient": "rain",
+      "segments": [
+        {
+          "text": "你的后背开始发凉。不知道为什么，当赵医生说'诱拐犯'三个字时，你的大脑深处闪过一丝极其尖锐的刺痛。你仿佛闻到了一股福尔马林和生锈铁器的味道。"
+        },
+        {
+          "speaker": "林娜",
+          "text": "那双红舞鞋呢？是男人买的吗？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        },
+        {
+          "speaker": "陈飞",
+          "text": "是从其他受害者那里抢来的？"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "红色的鞋子……颜色是染的吗",
+          "next": "ch2_round3_q2",
+          "changes": {
+            "val": 3
+          }
+        },
+        {
+          "text": "鞋子为什么是红色的",
+          "next": "ch2_round3_q2",
+          "changes": {
+            "val": 2
+          }
+        }
+      ]
+    },
+    "ch2_round3_q2": {
+      "scene": "废弃别墅大厅",
+      "progress": 50,
+      "segments": [
+        {
+          "speaker": "赵医生",
+          "text": "红鞋子的颜色，是染料染成的红色吗？"
+        },
+        {
+          "text": "Q 的眼睛突然亮了——那是一种你不想在任何人的脸上看到的兴奋。"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        },
+        {
+          "speaker": "林娜",
+          "text": "不是染料？那是原本的颜色？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "那双鞋……是被血染红的",
+          "next": "ch2_layer3_reveal",
+          "changes": {
+            "val": 8
+          }
+        }
+      ]
+    },
+    "ch2_layer3_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 53,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "那双芭蕾舞鞋，原本是白色的。它是被……鲜血染成红色的。",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "text": "Q 盯着你的眼睛，缓缓点头。"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。"
+        },
+        {
+          "text": "第三层真相已揭示：血染的舞鞋。白色的芭蕾舞鞋在浓稠的血液里浸成了红色——那是她的血。",
+          "effect": "flash"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（所以在生日那天……她被……）",
+          "next": "ch2_round4_start",
+          "changes": {
+            "val": 10,
+            "importantFlag": {
+              "id": "layer3_blood_shoes",
+              "label": "第三层：血染的舞鞋"
+            },
+            "set": {
+              "revealed_layers": 3
+            }
+          }
+        }
+      ]
+    },
+    "ch2_round4_start": {
+      "chapterTitle": "第六章：第四、五层——残缺的躯体",
+      "scene": "废弃别墅大厅",
+      "progress": 58,
+      "ambient": "rain",
+      "segments": [
+        {
+          "text": "如果鞋子是用血染红的，那女孩是怎么跳舞的？你的双腿传来一阵钻心的疼痛。"
+        },
+        {
+          "speaker": "陈飞",
+          "text": "有人在操控尸体吗？像提线木偶那样？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        },
+        {
+          "speaker": "赵医生",
+          "text": "女孩的尸体是完整的吗？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        },
+        {
+          "text": "你的胃开始翻涌。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "出现在房间里跳舞的……是完整的残骸吗",
+          "next": "ch2_round4_q2"
+        }
+      ]
+    },
+    "ch2_round4_q2": {
+      "scene": "废弃别墅大厅",
+      "progress": 60,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "出现在房间里跳舞的，是女孩完整的残骸吗？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        },
+        {
+          "speaker": "你",
+          "text": "在房间里跳舞的……只有女孩的一部分身体？"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "是腿——只有双腿在跳",
+          "next": "ch2_layer4_reveal",
+          "changes": {
+            "val": 8
+          }
+        }
+      ]
+    },
+    "ch2_layer4_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 63,
+      "segments": [
+        {
+          "speaker": "林娜",
+          "text": "是腿！出现在房间里跳舞的，只有穿上了红舞鞋的、被砍下来的双腿！对不对？",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "text": "Q 鼓起了掌。在安静的房间里，那声音让人毛骨悚然。"
+        },
+        {
+          "speaker": "Q",
+          "text": "非常聪明。是。"
+        },
+        {
+          "text": "第四层真相已揭示：残缺的躯体。在月光下翩翩起舞的不是幽灵——是那双被截断的、穿着红舞鞋的腿，在痉挛中抽搐。",
+          "effect": "flash"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（所以跳舞的……只是断腿在痉挛）",
+          "next": "ch2_round4_q3",
+          "changes": {
+            "val": 5,
+            "unlockAchievement": "seeker_3",
+            "importantFlag": {
+              "id": "layer4_severed_legs",
+              "label": "第四层：残缺的躯体"
+            },
+            "set": {
+              "revealed_layers": 4
+            }
+          }
+        }
+      ]
+    },
+    "ch2_round4_q3": {
+      "scene": "废弃别墅大厅",
+      "progress": 65,
+      "segments": [
+        {
+          "speaker": "陈飞",
+          "text": "可是断腿怎么会自己跳舞？不是说没有超自然吗？"
+        },
+        {
+          "speaker": "赵医生",
+          "text": "肌肉痉挛。刚刚被截断的肢体，受到刺激后肌肉会产生痉挛。如果把断腿倒挂在某种东西上，月光下的影子看起来就像在跳舞。"
+        },
+        {
+          "text": "他的语气像是在上解剖课。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "腿是男人砍下来的吗",
+          "next": "ch2_round4_q4",
+          "changes": {
+            "val": 3
+          }
+        }
+      ]
+    },
+    "ch2_round4_q4": {
+      "scene": "废弃别墅大厅",
+      "progress": 67,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "腿是男人砍下来的吗？"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。"
+        },
+        {
+          "speaker": "你",
+          "text": "他有……截肢癖？"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（他亲手锯下了她的腿——作为生日'礼物'）",
+          "next": "ch2_layer5_reveal",
+          "changes": {
+            "val": 5,
+            "importantFlag": {
+              "id": "layer5_amputee",
+              "label": "第五层：残忍的肢解"
+            },
+            "set": {
+              "revealed_layers": 5
+            }
+          }
+        }
+      ]
+    },
+    "ch2_layer5_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 68,
+      "segments": [
+        {
+          "text": "第五层真相已揭示：残忍的肢解。生日那天，作为'礼物'，男人活生生锯下了女孩的双腿。舞鞋就是这样被染红的。",
+          "effect": "flash"
+        },
+        {
+          "text": "故事拼凑到这里，已经令人作呕。但你心中的违和感却越来越重。"
+        },
+        {
+          "text": "你的双腿像被火烧一样疼。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "不对——就算他看到了自己的'作品'，他为什么要害怕",
+          "next": "ch2_critical_pivot",
+          "changes": {
+            "val": 8,
+            "set": {
+              "asked_critical": true
+            }
+          }
+        },
+        {
+          "text": "故事差不多清楚了，我想直接推理",
+          "next": "ch2_premature",
+          "changes": {
+            "val": -5
+          }
+        }
+      ]
+    },
+    "ch2_critical_pivot": {
+      "chapterTitle": "第七章：第六、七层——死者的凝视",
+      "scene": "废弃别墅大厅",
+      "progress": 72,
+      "ambient": "rain",
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "不对。就算男人看到自己砍下的腿在抽搐——他是个变态杀人狂，他只会觉得兴奋。为什么要尖叫？为什么害怕到要去砍自己的腿？"
+        },
+        {
+          "text": "Q 深深地看了你一眼，眼神里闪过一丝你无法理解的东西。"
+        },
+        {
+          "speaker": "Q",
+          "text": "问得好。这也是这锅汤最核心的地方。继续。"
+        },
+        {
+          "speaker": "陈飞",
+          "text": "男人当时吃药了吗？或者吸毒产生了幻觉？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "男人的视力有问题吗",
+          "next": "ch2_round5_q1",
+          "changes": {
+            "val": 5
+          }
+        }
+      ]
+    },
+    "ch2_round5_q1": {
+      "scene": "废弃别墅大厅",
+      "progress": 74,
+      "segments": [
+        {
+          "speaker": "林娜",
+          "text": "男人……看清了房间里的景象吗？他的视力正常吗？"
+        },
+        {
+          "text": "Q 的眼睛突然亮了起来——那是一种你不想在任何人的脸上看到的兴奋。"
+        },
+        {
+          "speaker": "Q",
+          "text": "极其重要。他的视力，不正常。"
+        },
+        {
+          "speaker": "你",
+          "text": "男人是瞎子？"
+        },
+        {
+          "speaker": "Q",
+          "text": "曾经是。"
+        },
+        {
+          "text": "'曾经是'。你的心脏猛地跳了一下。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "他做了手术……器官移植",
+          "next": "ch2_round5_q2",
+          "changes": {
+            "val": 5
+          }
+        }
+      ]
+    },
+    "ch2_round5_q2": {
+      "scene": "废弃别墅大厅",
+      "progress": 76,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "男人是不是接受了眼角膜，或者眼球移植手术？"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。"
+        },
+        {
+          "text": "你的手指开始发抖。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "眼角膜……是那个女孩的",
+          "next": "ch2_layer6_reveal",
+          "changes": {
+            "val": 8
+          }
+        }
+      ]
+    },
+    "ch2_layer6_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 78,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "眼角膜……是那个女孩的？",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "text": "Q 没有回答。他笑了。那笑容说明了一切。"
+        },
+        {
+          "text": "第六层真相已揭示：罪恶的眼瞳。一个盲人杀手，取走了受害者的眼睛装进自己的眼眶——他通过她的眼睛，第一次'看见'了光。",
+          "effect": "flash"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（他用受害者的眼睛……看这个世界）",
+          "next": "ch2_round5_q3",
+          "changes": {
+            "val": 8,
+            "unlockAchievement": "seeker_6",
+            "importantFlag": {
+              "id": "layer6_eye_transplant",
+              "label": "第六层：罪恶的眼瞳"
+            },
+            "set": {
+              "revealed_layers": 6
+            }
+          }
+        }
+      ]
+    },
+    "ch2_round5_q3": {
+      "scene": "废弃别墅大厅",
+      "progress": 80,
+      "segments": [
+        {
+          "speaker": "赵医生",
+          "text": "所以，男人推开门的时候，移植手术刚做完不久。视觉神经有排异反应，他看到的画面是扭曲的——"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。也不是。"
+        },
+        {
+          "speaker": "赵医生",
+          "text": "什么叫是也不是？"
+        }
+      ],
+      "choices": [
+        {
+          "text": "因为他用的就是女孩的眼睛——他用死者的眼睛，看到了死者临死前的画面",
+          "next": "ch2_layer7_reveal",
+          "changes": {
+            "val": 10
+          }
+        }
+      ]
+    },
+    "ch2_layer7_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 83,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "因为男人的眼睛……属于那个被他杀死的女孩。他用死者的眼睛，看到了死者临死前最恐怖的画面。受害者最后的恐惧，通过他自己的眼球，投射进了他的大脑。",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "text": "全场死寂。只有窗外的雷声在滚动。"
+        },
+        {
+          "speaker": "Q",
+          "text": "完全正确。"
+        },
+        {
+          "text": "第七层真相已揭示：死者的凝视。他用她的眼睛，看到了她临死前看到的最后一个画面——他自己，举着斧头，朝她走去。",
+          "effect": "flash"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（他用她的眼睛……看到了自己）",
+          "next": "ch2_round6_start",
+          "changes": {
+            "val": 8,
+            "importantFlag": {
+              "id": "layer7_victim_gaze",
+              "label": "第七层：死者的凝视"
+            },
+            "set": {
+              "revealed_layers": 7
+            }
+          }
+        }
+      ]
+    },
+    "ch2_premature": {
+      "scene": "废弃别墅大厅",
+      "progress": 70,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "我想我已经知道答案了。男人是个精神病患者，他杀了女孩，把她的腿砍了下来。晚上看到断腿在抽搐，以为见鬼了，就吓疯了自己砍自己。"
+        },
+        {
+          "text": "Q 没有鼓掌。他安静地看着你。"
+        },
+        {
+          "speaker": "Q",
+          "text": "不够。远远不够。"
+        },
+        {
+          "speaker": "Q",
+          "text": "你没有问到最关键的地方。你还不知道他为什么会怕。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "——推理不完整，回到正轨",
+          "next": "ch2_critical_pivot",
+          "changes": {
+            "val": -3
+          }
+        },
+        {
+          "text": "我坚持我的推理",
+          "next": "rash_wrong_01",
+          "changes": {
+            "val": -10,
+            "addFlag": "chose_wrong"
+          }
+        }
+      ]
+    },
+    "rash_wrong_01": {
+      "scene": "废弃别墅大厅",
+      "progress": 72,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "我坚持——所有的证据都指向我的结论。"
+        },
+        {
+          "text": "Q 缓缓摇头。"
+        },
+        {
+          "speaker": "Q",
+          "text": "我们给过你机会了。"
+        },
+        {
+          "text": "蜡烛突然熄灭。黑暗中，你听到了骨头断裂的声音——来自你自己的双腿。",
+          "effect": "blackout"
+        }
+      ],
+      "choices": [
+        {
+          "text": "什么——",
+          "next": "rash_wrong_02"
+        }
+      ]
+    },
+    "rash_wrong_02": {
+      "scene": "废弃别墅大厅",
+      "progress": 74,
+      "segments": [
+        {
+          "speaker": "Q",
+          "text": "惩罚不是因为你错了——是因为你放弃了思考。"
+        },
+        {
+          "text": "剧痛从你的双腿蔓延到全身。你想尖叫，但声音消失在黑暗中。"
+        }
+      ],
+      "next": "rash_wrong_ending_pre"
+    },
+    "rash_wrong_ending_pre": {
+      "scene": "废弃别墅大厅",
+      "progress": 76,
+      "segments": [
+        {
+          "text": "你在自己的惨叫声中失去了意识。"
+        },
+        {
+          "text": "当疼痛褪去，暴雨声重新清晰起来。"
+        },
+        {
+          "text": "深夜十一点半。你睁开眼。游戏在等你重新开始。",
+          "effect": "flash"
+        }
+      ],
+      "next": "rash_wrong_ending"
+    },
+    "rash_wrong_ending": {
+      "isEnding": true,
+      "title": "结局：错误的答案",
+      "type": "RASH ENDING",
+      "progress": 100,
+      "achievement": "echo_chamber",
+      "description": "你拒绝继续思考，选择了最容易的答案。惩罚让你回到了原点。",
+      "closing": "惩罚不是因为你错了——是因为你放弃了思考。而你放弃的，从来就不只是思考。"
+    },
+    "ch2_round6_start": {
+      "chapterTitle": "第八章：第八层——异体共生",
+      "scene": "废弃别墅大厅",
+      "progress": 86,
+      "ambient": "rain",
+      "segments": [
+        {
+          "text": "但还有一个最关键的问题没有解决。"
+        },
+        {
+          "speaker": "陈飞",
+          "text": "就算他被吓疯了，挖出自己的眼睛就好了啊。为什么要砍自己的腿？"
+        },
+        {
+          "speaker": "Q",
+          "text": "不是。"
+        },
+        {
+          "text": "赵医生冷冷地看着你。他的眼神让你很不舒服。"
+        },
+        {
+          "speaker": "赵医生",
+          "text": "王明，你的腿不舒服吗？你今天流了很多汗。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "我没事——男人砍下来的，到底是不是他自己的腿",
+          "next": "ch2_round6_q1",
+          "changes": {
+            "val": 5
+          }
+        }
+      ]
+    },
+    "ch2_round6_q1": {
+      "scene": "废弃别墅大厅",
+      "progress": 88,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "他砍下来的，到底是不是他自己的腿？！"
+        },
+        {
+          "speaker": "Q",
+          "text": "是。也不是。"
+        },
+        {
+          "text": "又是这个回答。你抓着头发，逻辑在脑海中疯狂碰撞。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "除非那双腿现在长在他身上……但原本不属于他",
+          "next": "ch2_layer8_reveal",
+          "changes": {
+            "val": 10
+          }
+        }
+      ]
+    },
+    "ch2_layer8_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 90,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "那个男人的腿原本也是残疾的？！他不仅移植了女孩的眼睛——他还把女孩的那双腿，缝合移植到了自己的身上！",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "text": "轰隆——"
+        },
+        {
+          "text": "巨大的雷声几乎要将屋顶掀翻。蜡烛的火苗剧烈地跳动了一下，变成了幽绿色。"
+        },
+        {
+          "speaker": "Q",
+          "text": "恭喜你。你猜到了最核心的真相。"
+        },
+        {
+          "text": "第八层真相已揭示：异体共生。他不只是要了女孩的眼睛——他还锯下了她的双腿，移植到了自己残缺的身体上。她成为了他的一部分。",
+          "effect": "flash"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（他的眼睛是她的……他的腿也是她的……）",
+          "next": "ch2_summary",
+          "changes": {
+            "val": 10,
+            "importantFlag": {
+              "id": "layer8_limb_transplant",
+              "label": "第八层：异体共生"
+            },
+            "set": {
+              "revealed_layers": 8
+            }
+          }
+        }
+      ]
+    },
+    "ch2_summary": {
+      "scene": "废弃别墅大厅",
+      "progress": 92,
+      "segments": [
+        {
+          "speaker": "Q",
+          "text": "男人天生双腿残疾，双目失明。他绑架了拥有完美双腿和清澈眼眸的女孩。不仅是截肢——他将女孩的眼睛和双腿，通过地下手术，移植到了自己的躯体上。"
+        },
+        {
+          "speaker": "Q",
+          "text": "他推开门，看到废弃的断腿在痉挛。而他身上刚接上的、属于女孩的新腿，正在排异——剧痛、抽搐。"
+        },
+        {
+          "speaker": "Q",
+          "text": "他以为女孩的灵魂顺着腿爬到了他身上。他崩溃了。所以他砍断了自己身上那双原本属于女孩的腿。"
+        },
+        {
+          "text": "真相拼图完整了。一个盲人杀手，截下女孩的腿和眼，移植给自己，然后被自己的罪行吓疯——用受害者的眼睛，看到受害者的部位在自己身上痉挛。"
+        },
+        {
+          "text": "你的腿像被火烧一样疼。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "游戏结束了……吗",
+          "next": "ch3_turn",
+          "changes": {
+            "val": 3
+          }
+        },
+        {
+          "text": "这个杀手……真是变态",
+          "next": "ch3_empathy_path",
+          "changes": {
+            "val": -5,
+            "addFlag": "path_empathy_killer"
+          }
+        }
+      ]
+    },
+    "ch3_turn": {
+      "chapterTitle": "第九章：审判时刻",
+      "scene": "废弃别墅大厅",
+      "progress": 93,
+      "ambient": "static",
+      "segments": [
+        {
+          "speaker": "陈飞",
+          "text": "呼……这汤太阴间了。不过还好，只是个故事。法官，游戏结束了，我们的奖金呢？"
+        },
+        {
+          "text": "Q 没有说话。他只是静静地站在那里。幽绿色的烛光照亮了他的下半张脸。"
+        },
+        {
+          "text": "赵医生、林娜、陈飞——三个人都不说话了。他们的目光集中在你身上。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "你们看我干什么",
+          "next": "ch3_turn_2"
+        },
+        {
+          "text": "故事已经推理完了。这和我有什么关系",
+          "next": "ch3_deny_path",
+          "changes": {
+            "val": -10,
+            "addFlag": "path_refuse_truth"
+          }
+        }
+      ]
+    },
+    "ch3_turn_2": {
+      "scene": "废弃别墅大厅",
+      "progress": 94,
+      "segments": [
+        {
+          "speaker": "赵医生",
+          "text": "王明。你真的觉得，这只是一个故事吗？"
+        },
+        {
+          "text": "他的声音不再冰冷，而是带着一种奇怪的……空灵感。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "你什么意思",
+          "next": "ch3_layer9_reveal"
+        }
+      ]
+    },
+    "ch3_empathy_path": {
+      "scene": "废弃别墅大厅",
+      "progress": 93,
+      "ambient": "static",
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "这个杀手……真是变态。"
+        },
+        {
+          "text": "但你说这句话的时候，声音是平的。没有恐惧，没有厌恶。"
+        },
+        {
+          "speaker": "Q",
+          "text": "有意思。你觉得他变态，但你理解他。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "我没有……",
+          "next": "ch3_empathy_2"
+        },
+        {
+          "text": "（沉默——因为他说对了）",
+          "next": "ch3_empathy_2",
+          "changes": {
+            "val": 5
+          }
+        }
+      ]
+    },
+    "ch3_empathy_2": {
+      "scene": "废弃别墅大厅",
+      "progress": 94,
+      "segments": [
+        {
+          "speaker": "赵医生",
+          "text": "王明。你真的觉得你在评价一个陌生人吗？",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "text": "你低头。你的裤腿被血浸透了。你的眼眶周围有粗糙的缝合线。"
+        },
+        {
+          "text": "所有人都看着你。他们的眼神不是控诉——是等待。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "我明白了……那个人就是我",
+          "next": "ch3_empathy_accept",
+          "changes": {
+            "val": 5,
+            "addFlag": "layer9_self_is_killer",
+            "set": {
+              "path_attitude": "empathy",
+              "revealed_layers": 9
+            }
+          }
+        }
+      ]
+    },
+    "ch3_deny_path": {
+      "scene": "废弃别墅大厅",
+      "progress": 94,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "故事已经推理完了。我把拼图还给你们了。这件事跟我没关系。"
+        },
+        {
+          "text": "你转身。没有人拦你。但门不知道为什么——开着。"
+        },
+        {
+          "text": "你冲进了雨里。暴雨拍打着你的脸。你跑了很久很久，直到精疲力竭。"
+        },
+        {
+          "text": "你以为你逃出来了。"
+        }
+      ],
+      "next": "ch3_deny_path_2"
+    },
+    "ch3_deny_path_2": {
+      "scene": "废弃别墅大厅",
+      "progress": 96,
+      "segments": [
+        {
+          "text": "你低下头。你的裤腿被什么东西浸湿了。",
+          "effects": [
+            "glitch"
+          ]
+        },
+        {
+          "text": "是血。"
+        },
+        {
+          "text": "从你的双腿里渗出来的、止不住的血。"
+        },
+        {
+          "text": "你听到了一个遥远的、八岁女孩的声音："
+        },
+        {
+          "speaker": "女孩",
+          "text": "爸爸。你还没回答我的问题呢。"
+        },
+        {
+          "text": "暴雨淹没了你的视野。"
+        }
+      ],
+      "next": "ending_normal"
+    },
+    "ch3_layer9_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 95,
+      "segments": [
+        {
+          "text": "林娜放下了紧抱的双臂。她的脖子上，赫然出现了一道极深的、缝合过的血痕——之前被衣领遮住了，但现在她歪着头，那道痕迹完全暴露了出来。",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "text": "她歪着头看着你。她的声音变了。"
+        },
+        {
+          "speaker": "林娜",
+          "text": "爸爸。我的眼睛好用吗？",
+          "effects": [
+            "pulse"
+          ]
+        },
+        {
+          "text": "她的声音变成了童音——稚嫩的、八岁女孩的声音。"
+        },
+        {
+          "text": "你的大脑'嗡'的一声炸开了。"
+        },
+        {
+          "text": "第九层真相已揭示：身份的崩塌。你不是在推理——你是在认罪。那个变态杀手就是你。",
+          "effect": "flash"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（不……我不是在看故事……是我）",
+          "next": "ch3_identity_collapse",
+          "changes": {
+            "val": 12,
+            "unlockAchievement": "all_ten",
+            "importantFlag": {
+              "id": "layer9_self_is_killer",
+              "label": "第九层：身份的崩塌"
+            },
+            "set": {
+              "revealed_layers": 9
+            }
+          }
+        }
+      ]
+    },
+    "ch3_identity_collapse": {
+      "scene": "废弃别墅大厅",
+      "progress": 96,
+      "segments": [
+        {
+          "text": "你猛地低头看向自己的双腿。不知何时，裤腿已经被鲜血浸透。"
+        },
+        {
+          "text": "你的手摸向自己的眼眶。触手可及的，是一圈粗糙的缝合线。"
+        },
+        {
+          "speaker": "陈飞",
+          "text": "三年前，连环拼图杀手'盲医'，绑架了七个人。他取走了我的心脏。林娜的声带。赵医生的双手。还有……那个八岁女孩的双腿和眼睛。"
+        },
+        {
+          "speaker": "陈飞",
+          "text": "那个盲医，就是你。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "——我不是在推理……我是在认罪",
+          "next": "ch3_q_true_form",
+          "changes": {
+            "val": 8
+          }
+        }
+      ]
+    },
+    "ch3_q_true_form": {
+      "chapterTitle": "第十章：永劫轮回",
+      "scene": "废弃别墅大厅",
+      "progress": 97,
+      "ambient": "static",
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "为什么……我为什么会失去记忆？你们不是已经死了吗？！"
+        },
+        {
+          "text": "Q 缓缓向你走来。他脱下了黑色的风衣。"
+        },
+        {
+          "text": "他没有腿。下半身空荡荡地悬浮在半空中。他也没有眼睛——眼眶里只有两个深不见底的黑洞。",
+          "effects": [
+            "pulse"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": "你是那个女孩……",
+          "next": "ch3_layer10_reveal"
+        }
+      ]
+    },
+    "ch3_layer10_reveal": {
+      "scene": "废弃别墅大厅",
+      "progress": 98,
+      "segments": [
+        {
+          "speaker": "Q",
+          "text": "你以为你砍断了移植的腿、流血而死，就结束了吗？"
+        },
+        {
+          "text": "她的声音在地狱般的冰冷中回荡。"
+        },
+        {
+          "speaker": "Q",
+          "text": "死亡对你来说太便宜了。你的灵魂被困在了这栋别墅里。我们剥夺了你的记忆，强迫你一次又一次地玩这个游戏。"
+        },
+        {
+          "speaker": "Q",
+          "text": "每一次推理出真相的瞬间——你都会重新体验手术的痛苦。然后像当年一样——砍断自己的双腿。"
+        },
+        {
+          "speaker": "赵医生",
+          "text": "这已经是第 999 次了，爸爸。祝你，八岁生日快乐。"
+        },
+        {
+          "text": "第十层真相已揭示：永劫无间。第1000次了。前面999次你都在遗忘中重复——只有这一次，你什么都记得。",
+          "effect": "flash"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（第1000次……这一次我记得）",
+          "next": "ch4_axe_appears",
+          "changes": {
+            "val": 10,
+            "importantFlag": {
+              "id": "layer10_loop",
+              "label": "第十层：永劫无间"
+            },
+            "set": {
+              "revealed_layers": 10
+            }
+          }
+        }
+      ]
+    },
+    "ch4_axe_appears": {
+      "chapterTitle": "终章：第1000次",
+      "scene": "废弃别墅大厅",
+      "progress": 98,
+      "ambient": "static",
+      "segments": [
+        {
+          "text": "赵医生递过来一把生锈的消防斧，扔在你面前。那声音在空旷的大厅里回荡了很久。",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "text": "你的手不受控制地伸向了斧头。你的大脑在尖叫拒绝，但你的身体像提线木偶一样，紧紧握住了冰冷的斧柄。"
+        },
+        {
+          "text": "双腿在剧烈地痉挛。你低头看到自己的裤子被血浸透——不，那不是幻觉。每一次都是真实的。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "（举起斧头——接受惩罚）",
+          "next": "ch4_accept_path",
+          "changes": {
+            "val": 5,
+            "addFlag": "chose_accept"
+          }
+        },
+        {
+          "text": "（试图把斧头扔掉——反抗）",
+          "next": "ch4_resist_path",
+          "changes": {
+            "val": -5,
+            "addFlag": "chose_resist"
+          }
+        },
+        {
+          "text": "（看着周围的怨灵——我有一个问题想问）",
+          "next": "ch4_hidden_path",
+          "changes": {
+            "val": 3,
+            "addFlag": "chose_break"
+          },
+          "condition": {
+            "all": [
+              {
+                "var": "val",
+                "op": "<=",
+                "value": 70
+              },
+              {
+                "flag": "layer8_limb_transplant"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ch4_accept_path": {
+      "scene": "废弃别墅大厅",
+      "progress": 99,
+      "segments": [
+        {
+          "text": "你举起了斧头。这一次——和前面999次都不一样——你是清醒的。"
+        },
+        {
+          "text": "你看着那些被你害死的人。他们站在你面前，等着看你的选择。他们不需要你的道歉。他们只需要你看见。"
+        },
+        {
+          "speaker": "你",
+          "text": "我看见了。"
+        }
+      ],
+      "next": "ending_true_pre"
+    },
+    "ending_true": {
+      "isEnding": true,
+      "title": "结局：灼见",
+      "type": "TRUE ENDING",
+      "progress": 100,
+      "ambient": "tide",
+      "achievement": "true_sight",
+      "description": "你完整地经历了十层反转，在清醒中承受了轮回的惩罚。这不是解脱，是看见了——全部真相，全部重量。",
+      "closing": "每一次选择遗忘都是重来，每一次重新看见都是新的伤疤。但这一次，你没有闭眼。"
+    },
+    "ch4_resist_path": {
+      "scene": "废弃别墅大厅",
+      "progress": 99,
+      "segments": [
+        {
+          "text": "你把斧头扔在地上。金属撞击地面的声音在大厅里回荡。"
+        },
+        {
+          "speaker": "你",
+          "text": "我不接受。我不会再砍了。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "一定有合理的解释",
+          "next": "ch4_resist_rational",
+          "changes": {
+            "val": -3,
+            "addFlag": "path_rational"
+          }
+        },
+        {
+          "text": "你到底是什么……",
+          "next": "ch4_resist_question",
+          "changes": {
+            "val": 3
+          }
+        }
+      ]
+    },
+    "ch4_resist_rational": {
+      "scene": "废弃别墅大厅",
+      "progress": 99,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "这一切一定有合理的解释。量子力学。平行宇宙。意识投射。某种……实验。"
+        },
+        {
+          "text": "你疯狂地调动你所有的知识试图解释眼前的一切。每一个词都是你对抗疯狂的盾牌。"
+        },
+        {
+          "speaker": "赵医生",
+          "text": "王明。你已经死了。"
+        },
+        {
+          "speaker": "你",
+          "text": "不，我没有死。这一定是某种认知陷阱，抽离效应——"
+        },
+        {
+          "text": "你的声音越来越快。你拒绝看那把斧头。你拒绝看自己的腿。你拒绝看他们胸口的血洞和脖子上的缝合线。"
+        }
+      ],
+      "next": "ending_branch_rational_pre"
+    },
+    "ch4_resist_question": {
+      "scene": "废弃别墅大厅",
+      "progress": 99,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "你……你到底是谁？那个女孩的怨灵？还是我自己的良心？"
+        },
+        {
+          "text": "Q 低头看着自己空荡荡的下半身。"
+        },
+        {
+          "speaker": "Q",
+          "text": "重要吗？我是她的愤怒、她的疼痛、她最后记忆里那个举着斧头的身影。我是你自己创造出来的审判者。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "所以这是我自己对自己的惩罚",
+          "next": "ending_branch_rational_pre",
+          "changes": {
+            "val": 5
+          }
+        },
+        {
+          "text": "不……这不对，一定有什么不对劲",
+          "next": "ending_branch_rational_pre",
+          "changes": {
+            "val": -3
+          }
+        }
+      ]
+    },
+    "ending_branch_rational": {
+      "isEnding": true,
+      "title": "结局：理性的牢笼",
+      "type": "BRANCH ENDING",
+      "progress": 100,
+      "achievement": "the_scientist",
+      "description": "你坚持用科学解释一切，拒绝接受无法言说的真相。但惩罚不会因为你的不信而消失。",
+      "closing": "你拒绝看见的东西，仍然在那里看着你。理性的牢笼再坚固，也关不住已经知道的真相。"
+    },
+    "ending_branch_empathy": {
+      "isEnding": true,
+      "title": "结局：共犯",
+      "type": "BRANCH ENDING",
+      "progress": 100,
+      "achievement": "deepest_dark",
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "那个人就是我。"
+        },
+        {
+          "text": "你说了出来。没有颤抖。没有否认。"
+        },
+        {
+          "text": "奇怪的是——说出这句话之后，你感到的不是恐惧，而是一种黑暗的平静。就像在所有混乱的拼图中，终于有了一块落在了它应该在的位置。"
+        },
+        {
+          "text": "你拿起斧头的动作比任何时候都平静。因为这不是被迫的——这是承认。",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "text": "你没有尖叫。在下一次轮回的光亮重新亮起之前，你听到了女孩的笑声。"
+        },
+        {
+          "text": "那是八岁的、纯粹的、天真的笑声。你没有资格得到它——但你至少不再逃了。"
+        }
+      ],
+      "description": "你接纳了杀手的身份，主动选择了惩罚。这不是被迫的悲剧，而是恐怖的自我确认。",
+      "closing": "你拿起斧头的动作比任何时候都平静。黑暗不需要救赎，黑暗只需要有人承认它确实存在。"
+    },
+    "ending_normal": {
+      "isEnding": true,
+      "title": "结局：未竟之业",
+      "type": "NORMAL ENDING",
+      "progress": 100,
+      "achievement": "echo_chamber",
+      "segments": [
+        {
+          "text": "门不知道为什么——开着。"
+        },
+        {
+          "text": "你冲进了雨里。暴雨拍打着你的脸。你跑了很久很久，直到精疲力竭。"
+        },
+        {
+          "text": "你以为你逃出来了。"
+        },
+        {
+          "text": "但你的双腿——它们还记得。你的眼睛——它们也是她的。"
+        },
+        {
+          "text": "你听到一个遥远的、八岁女孩的声音响彻在暴雨中："
+        },
+        {
+          "speaker": "女孩",
+          "text": "爸爸。你还没回答我的问题呢。我的眼睛好用吗？"
+        }
+      ],
+      "description": "你推理出了故事的所有逻辑，但没有意识到自己就是故事本身。你逃出了别墅，却没逃出自己的躯体。",
+      "closing": "你找到了所有答案，除了最重要的那个——你找到的答案，从来就不是关于一个故事。"
+    },
+    "ch4_hidden_path": {
+      "scene": "废弃别墅大厅",
+      "progress": 99,
+      "segments": [
+        {
+          "speaker": "你",
+          "text": "我想问一个问题。"
+        },
+        {
+          "text": "你的声音平静得让自己都意外。斧头在你手中颤抖，但你没有低头。"
+        },
+        {
+          "speaker": "你",
+          "text": "每一次轮回——我的记忆会被抹去。但为什么……我偶尔会记得一些不该记得的东西？"
+        },
+        {
+          "text": "Q 沉默了。这个停顿比你预期的要长。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "我见过这个画面。上一轮？还是上上一轮？",
+          "next": "ch4_hidden_path_2",
+          "changes": {
+            "val": 5
+          }
+        }
+      ]
+    },
+    "ch4_hidden_path_2": {
+      "scene": "废弃别墅大厅",
+      "progress": 99,
+      "segments": [
+        {
+          "speaker": "Q",
+          "text": "你不该记得。",
+          "effects": [
+            "glitch"
+          ]
+        },
+        {
+          "text": "她的声音第一次出现了波动——那不是愤怒，是恐惧。"
+        },
+        {
+          "text": "你注意到烛火在某一瞬间熄灭了。在完全的黑暗中，你听到了一个不属于这个房间的声音——砂砾坠落的声音，像是有什么巨大的东西在松动。"
+        },
+        {
+          "text": "光线重新亮起。一切都恢复了原状。但你知道——你刚才触及了这座牢笼的边缘。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "推开那道裂缝",
+          "next": "ending_hidden_pre",
+          "changes": {
+            "val": -5,
+            "unlockAchievement": "crack_in_the_wall"
+          }
+        }
+      ]
+    },
+    "ending_hidden": {
+      "isEnding": true,
+      "title": "结局：裂缝",
+      "type": "HIDDEN ENDING",
+      "progress": 100,
+      "achievement": "crack_in_the_wall",
+      "description": "在1000次轮回之后，你发现了一道裂缝。门后面是什么？也许你永远都不会知道。",
+      "closing": "第1000次是你第一次没有砍下去。不是你终于得到了原谅——是你在惩罚本身之中，找到了一条不属于任何预设结局的裂缝。"
+    },
+    "ch3_empathy_accept": {
+      "scene": "废弃别墅大厅",
+      "progress": 95,
+      "segments": [
+        {
+          "text": "你说了出来。没有颤抖。没有否认。"
+        },
+        {
+          "text": "奇怪的是——说出这句话之后，你感到的不是恐惧，而是一种黑暗的平静。就像在所有混乱的拼图中，终于有了一块落在了它应该在的位置。"
+        },
+        {
+          "speaker": "Q",
+          "text": "你知道这意味着什么吗？"
+        },
+        {
+          "speaker": "你",
+          "text": "我知道。我认了。"
+        },
+        {
+          "text": "赵医生递过来一把生锈的消防斧。你拿起的动作比任何时候都平静。因为这不是被迫的——这是承认。"
+        }
+      ],
+      "next": "ending_branch_empathy"
+    },
+    "ending_branch_rational_pre": {
+      "scene": "废弃别墅大厅",
+      "progress": 99,
+      "segments": [
+        {
+          "text": "Q 走到了你面前。她没有腿，悬浮在空中。她黑洞般的眼眶正对着你。",
+          "effects": [
+            "pulse"
+          ]
+        },
+        {
+          "speaker": "Q",
+          "text": "你拒绝看见的东西——它仍然在那里看着你。"
+        },
+        {
+          "text": "斧头出现在你的手中。你控制不住自己的身体。"
+        },
+        {
+          "text": "在你用理性筑成的牢笼里，惩罚依然降临了。"
+        }
+      ],
+      "next": "ending_branch_rational"
+    },
+    "ending_hidden_pre": {
+      "scene": "废弃别墅大厅",
+      "progress": 99,
+      "segments": [
+        {
+          "text": "你推开了那道看不见的裂缝。"
+        },
+        {
+          "text": "世界在一瞬间碎裂成无数片。烛火、雨声、疼痛——全部消失了。"
+        },
+        {
+          "text": "你站在一片纯白之中。没有Q。没有赵医生。没有林娜。没有陈飞。只有你自己。"
+        },
+        {
+          "text": "而你的面前——是一扇门。不是别墅的门。是一扇老旧的木门，上面贴着一张泛黄的便签。"
+        },
+        {
+          "text": "你听见一个声音——不属于此刻的、来自某个平行时空的声音——在你耳边低语：",
+          "effects": [
+            "glitch"
+          ]
+        },
+        {
+          "text": "'门开了一条缝。你没有回头。'"
+        },
+        {
+          "text": "白茫茫的光吞没了一切。"
+        }
+      ],
+      "next": "ending_hidden"
+    },
+    "ending_true_pre": {
+      "scene": "废弃别墅大厅",
+      "progress": 99,
+      "segments": [
+        {
+          "text": "你握紧斧头。这一次——第1000次——你亲手把它举起来，不是被迫的，是清醒的。",
+          "effects": [
+            "flash"
+          ]
+        },
+        {
+          "text": "疼痛如期而至。但你没有闭眼。"
+        },
+        {
+          "text": "你看着那些被你害死的人。他们的面孔在剧痛中却变得模糊——不是消失，而是变成了一种安静的在场。"
+        },
+        {
+          "text": "深夜十一点半。暴雨裹住了整座山。你仍然记得。你永远都会记得。",
+          "effect": "breath"
+        }
+      ],
+      "next": "ending_true"
+    }
+  }
+}

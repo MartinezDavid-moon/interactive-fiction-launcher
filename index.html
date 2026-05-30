@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分支剧情游戏启动器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell" id="appShell">
+
+    <!-- 书架页 -->
+    <section class="bookshelf-view" id="bookshelfView">
+      <div class="bookshelf-inner">
+        <div class="brand">
+          <h1 class="brand-title">分支剧情启动器</h1>
+          <p class="brand-desc">导入 JSON 剧本，开始你的分支叙事之旅。所有进度自动保存在本地。</p>
+          <p class="brand-credit">Powered By <a href="#" class="credit-link" id="creditLink">Story-to-Game</a></p>
+        </div>
+
+        <input class="file-input" id="fileInput" type="file" accept=".json,application/json">
+
+        <div class="bookshelf-actions">
+          <button class="btn btn-primary" id="importBtn">插入 JSON 剧本</button>
+          <button class="btn" id="libraryBtn">选择本地资料库</button>
+          <button class="btn" id="sampleBtn">载入示例作品</button>
+          <button class="btn" id="bookshelfDevBtn">关于开发者</button>
+          <div class="color-switch" aria-label="明暗模式">
+            <button type="button" data-color="light" class="is-active">浅</button>
+            <button type="button" data-color="dark">深</button>
+          </div>
+        </div>
+
+        <div class="cache-panel" id="cachePanel">
+          <div class="cache-panel-header">
+            <span class="cache-panel-title">本地剧本</span>
+            <button class="btn btn-mini" id="clearCacheBtn" type="button">清空缓存</button>
+          </div>
+          <div class="cache-list" id="cacheList"></div>
+        </div>
+
+        <div class="cache-panel is-hidden" id="bookshelfDevPanel">
+          <div class="cache-panel-header">
+            <span class="cache-panel-title">关于开发者</span>
+          </div>
+          <div class="dev-profile" id="devProfile"></div>
+        </div>
+      </div>
+
+      <!-- 封面预览 -->
+      <div class="cover-preview">
+        <div class="cover-frame">
+          <div class="cover-frame-deco"><span></span><span></span><span></span></div>
+          <div class="cover-content" id="coverContent">
+            <div class="cover-label" id="coverLabel">STORY VOLUME</div>
+            <h2 class="cover-title" id="coverTitle"></h2>
+            <p class="cover-tagline" id="coverTagline"></p>
+          </div>
+        </div>
+
+        <div class="story-home" id="storyHome">
+          <div class="loaded-info is-visible" id="loadedInfo">
+            <strong id="loadedTitle">未载入</strong>
+            <span id="loadedMeta"></span>
+          </div>
+          <div class="home-actions" id="homeActions">
+            <button class="btn btn-primary" id="continueBtn" hidden>继续阅读</button>
+            <button class="btn btn-primary" id="startBtn" hidden>开始新故事</button>
+            <button class="btn" id="homeEndingsBtn">结局记录</button>
+            <button class="btn" id="homeAchievementsBtn">成就记录</button>
+            <button class="btn" id="homeChaptersBtn">选择章节</button>
+            <button class="btn" id="homeSavesBtn">存档管理</button>
+            <button class="btn" id="homeStatsBtn">游玩统计</button>
+            <button class="btn" id="homeDevBtn">开发者介绍</button>
+            <button class="btn" id="homeSettingsBtn">偏好设置</button>
+            <button class="btn" id="ejectBtn">返回书架</button>
+            <button class="btn btn-danger" id="clearHomeBtn">清除记录</button>
+          </div>
+        </div>
+
+        <!-- 记录面板 -->
+        <div class="record-panel is-hidden" id="recordPanel">
+          <div class="record-panel-header">
+            <h2 class="record-title" id="recordTitle">记录</h2>
+            <button class="btn btn-mini" id="recordBackBtn">← 返回</button>
+          </div>
+          <div class="record-list" id="recordList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 游戏画面 -->
+    <section class="game-view is-hidden" id="gameView">
+      <div class="chapter-curtain is-hidden" id="chapterCurtain">
+        <div class="chapter-curtain-text" id="chapterCurtainText"></div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="scene-label" id="sceneLabel"></div>
+      <div class="story-content" id="storyContent">
+        <div class="segments-container" id="segmentsContainer"></div>
+        <div class="choices-container" id="choicesContainer"></div>
+      </div>
+      <div class="game-toolbar">
+        <button class="btn btn-tool" id="toolBack" title="回退">← 回退</button>
+        <button class="btn btn-tool" id="toolMenu" title="菜单">菜单</button>
+        <button class="btn btn-tool" id="toolSkip" title="跳到选项">跳到选项 →</button>
+        <button class="btn btn-tool" id="toolSave" title="快速存档">快速存档</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 弹层 -->
+  <div class="overlay-screen is-hidden" id="overlayScreen" aria-hidden="true">
+    <div class="overlay-content">
+      <h2 class="overlay-title" id="overlayTitle"></h2>
+      <p class="overlay-subtitle" id="overlaySubtitle"></p>
+    </div>
+  </div>
+
+  <div class="scene-card is-hidden" id="sceneCard" aria-hidden="true">
+    <div class="scene-card-kicker">SCENE</div>
+    <h2 class="scene-card-title" id="sceneTitle"></h2>
+    <p class="scene-card-desc" id="sceneDesc"></p>
+  </div>
+
+  <div class="menu-panel is-hidden" id="menuPanel" aria-hidden="true">
+    <div class="menu-inner">
+      <h2 class="menu-title">菜单</h2>
+      <p class="menu-summary" id="menuSummary">当前没有正在运行的故事。</p>
+      <div class="menu-actions">
+        <button class="btn" id="resumeBtn">返回故事</button>
+        <button class="btn" id="menuHomeBtn">作品主页</button>
+        <button class="btn" id="menuSkipBtn">跳到选项</button>
+        <button class="btn" id="menuChaptersBtn">选择章节</button>
+        <button class="btn" id="menuSavesBtn">存档管理</button>
+        <button class="btn" id="menuSettingsBtn">偏好设置</button>
+      </div>
+      <div class="menu-chapter-list" id="menuChapterList"></div>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" aria-live="polite">
+    <strong id="toastTitle"></strong>
+    <span id="toastMsg"></span>
+  </div>
+
+  <div class="decision-float is-hidden" id="decisionFloat" aria-live="polite">
+    <span class="decision-icon">✦</span>
+    <span id="decisionText">重要决定已记录</span>
+  </div>
+
+  <!-- 开发者调试面板 -->
+  <button class="dev-toggle" id="devToggle" type="button" title="开发者工具">DEV</button>
+  <section class="dev-tools is-hidden" id="devTools" aria-label="开发者调试工具">
+    <div class="dev-header">
+      <strong>调试工作台</strong>
+      <button class="btn btn-mini" id="devCloseBtn" type="button">关闭</button>
+    </div>
+    <div class="dev-tabs" role="tablist" aria-label="调试模式">
+      <button class="dev-tab is-active" type="button" data-dev-tab="endings">结局</button>
+      <button class="dev-tab" type="button" data-dev-tab="entries">入口</button>
+      <button class="dev-tab" type="button" data-dev-tab="routes">路由</button>
+    </div>
+    <div class="dev-panel" data-dev-panel="endings">
+      <div class="dev-section">
+        <h3>结局速测</h3>
+        <p class="dev-hint">优先用"测试条件路由"跑正式结局；草率/隐藏结局用"最后选择题"。</p>
+        <div class="dev-list" id="devEndingList"></div>
+      </div>
+    </div>
+    <div class="dev-panel is-hidden" data-dev-panel="entries">
+      <div class="dev-section">
+        <h3>最后选择题</h3>
+        <p class="dev-hint">列出抵达各结局前最后一个有实际分歧的选择题。</p>
+        <div class="dev-list" id="devEndingEntryList"></div>
+      </div>
+    </div>
+    <div class="dev-panel is-hidden" data-dev-panel="routes">
+      <div class="dev-section">
+        <h3>结局路由追踪</h3>
+        <p class="dev-hint">列出所有指向结局的 routes 条件路由。</p>
+        <div class="dev-list" id="devRouteEndingList"></div>
+      </div>
+    </div>
+    <div class="dev-section">
+      <h3>状态控制</h3>
+      <div class="dev-row">
+        <label>跳转节点</label>
+        <select id="devNodeSelect"></select>
+        <button class="btn btn-mini" id="devJumpNodeBtn">跳转</button>
+      </div>
+      <div class="dev-row">
+        <label>主状态值</label>
+        <input type="number" id="devValInput" min="0" max="100" value="50">
+      </div>
+      <div class="dev-row">
+        <label>Flags（逗号分隔）</label>
+        <input type="text" id="devFlagsInput" placeholder="flag1, flag2">
+      </div>
+      <div class="dev-row">
+        <label>自定义变量（JSON）</label>
+        <input type="text" id="devVarsInput" placeholder='{"key": "value"}'>
+      </div>
+      <div class="dev-row dev-summary" id="devSummary">未载入剧本。导入 JSON 后可调试节点、状态与结局。</div>
+      <div class="dev-section">
+        <h3>当前选项</h3>
+        <div class="dev-list" id="devChoiceList"></div>
+      </div>
+      <div class="dev-actions">
+        <button class="btn btn-mini btn-primary" id="devApplyStateBtn">应用状态</button>
+        <button class="btn btn-mini" id="devRefreshBtn">刷新面板</button>
+        <button class="btn btn-mini" id="devForwardBtn">前进</button>
+        <button class="btn btn-mini" id="devBackBtn">后退</button>
+        <button class="btn btn-mini" id="devSkipChoiceBtn">跳过选择</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

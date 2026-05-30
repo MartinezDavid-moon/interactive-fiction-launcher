@@ -1,0 +1,500 @@
+{
+  "meta": {
+    "title": "头七这碗面",
+    "author": "佚名",
+    "version": "2.0.0",
+    "description": "连夜赶回老家守灵。前半夜一切正常，直到他们端来那碗面。",
+    "ambient": "none",
+    "cover": {
+      "label": "FOLK HORROR / 01",
+      "tagline": "有些家人，头七之后才回来。"
+    },
+    "variableName": "伪装度",
+    "initialVariable": 100
+  },
+  "startNodeId": "prologue",
+  "variables": {},
+  "achievements": {
+    "filial_piety": {
+      "title": "孝子贤孙",
+      "description": "大口吃下带着生肉腥味的面条。"
+    },
+    "the_truth": {
+      "title": "倒转的脚尖",
+      "description": "你在桌底看到了他们真实的站姿。"
+    },
+    "survive_night": {
+      "title": "熬过长夜",
+      "description": "你在活死人的注视下撑到了天亮。"
+    },
+    "assimilated": {
+      "title": "阖家团圆",
+      "description": "你的伪装被识破，成为了他们的一部分。"
+    },
+    "midnight_run": {
+      "title": "午夜逃亡",
+      "description": "在卫生间里，你选择了翻窗逃离而不是坐以待毙。"
+    }
+  },
+  "nodes": {
+    "prologue": {
+      "chapterTitle": "第一章：归乡",
+      "scene": {
+        "id": "night_drive",
+        "name": "回村的盘山公路",
+        "type": "major",
+        "description": "雨刮器机械地扫开挡风玻璃上的冷雨，车灯只能照亮前方几米泥泞的土路。",
+        "arrival": "接到奶奶去世的消息时已经是傍晚。为了赶上今晚的头七，你连夜驱车回到了山里的老家。"
+      },
+      "progress": 5,
+      "ambient": "rain",
+      "segments": [
+        {
+          "speaker": "系统",
+          "text": "你的初始【伪装度】为 100。在接下来的夜晚，你需要时刻隐藏自己的恐惧。伪装度耗尽，意味着你将被识破活人的身份。"
+        },
+        {
+          "text": "半夜十一点，你终于把车停在了老宅破败的院门外。"
+        },
+        {
+          "text": "院门半掩着，里面透出昏黄的灯光，隐约能闻到烧纸钱的烟火味。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "推门进去",
+          "next": "arrive_home"
+        }
+      ]
+    },
+    "arrive_home": {
+      "scene": {
+        "id": "courtyard",
+        "name": "老宅院子",
+        "type": "transient",
+        "description": "院子里满地都是被雨水打湿的纸钱残骸。"
+      },
+      "segments": [
+        {
+          "text": "堂屋的门开着。你爸、你妈，还有平时极少走动的二叔都在。"
+        },
+        {
+          "text": "看到你进来，他们停下了手里折锡箔纸的动作，齐刷刷地转过头。"
+        },
+        {
+          "text": "前厅的光线很暗，你看不清他们的表情，只觉得他们的动作透着一种说不出的僵硬。"
+        },
+        {
+          "speaker": "母亲",
+          "text": "（声音平板）回来了。去给你奶奶上柱香吧。"
+        }
+      ],
+      "next": "early_night_vigil"
+    },
+    "early_night_vigil": {
+      "chapterTitle": "第二章：守灵",
+      "scene": {
+        "id": "mourning_hall",
+        "name": "堂屋灵堂",
+        "type": "major",
+        "description": "长明灯的火苗幽绿，劣质香烛的味道混合着老房子的霉味。奶奶的黑白遗像在供桌上冷冷地看着你。",
+        "arrival": "你跪在蒲团上磕了头。墙上的挂钟滴答作响，时间是晚上十一点半。"
+      },
+      "progress": 20,
+      "ambient": "none",
+      "segments": [
+        {
+          "text": "前半夜出奇地安静。"
+        },
+        {
+          "text": "你和父母、二叔围坐在八仙桌旁折元宝。一两个小时过去了，没有人说话，甚至听不到他们呼吸的声音。"
+        },
+        {
+          "text": "你疲惫地揉了揉太阳穴，困意一阵阵上涌。"
+        },
+        {
+          "speaker": "父亲",
+          "text": "（突然出声）饿了吧？"
+        },
+        {
+          "text": "你吓了一跳，抬起头。发现他们三个人正一动不动地盯着你。那种眼神，就像是在打量案板上的肉。"
+        },
+        {
+          "speaker": "母亲",
+          "text": "守了半宿，妈给你下碗面。"
+        }
+      ],
+      "next": "midnight_noodle"
+    },
+    "midnight_noodle": {
+      "scene": "堂屋灵堂",
+      "ambient": "static",
+      "segments": [
+        {
+          "text": "没过多久，母亲端着一个粗瓷大碗从后厨走出来。碗搁在桌上，发出一声闷响。没有一丝热气。"
+        },
+        {
+          "text": "你低头看去，胃里瞬间一阵翻江倒海。"
+        },
+        {
+          "text": "面条发灰，像是一团泡发肿胀的死蚯蚓。汤面上漂浮的不是油花，而是一层浑浊的暗红色血沫。所谓的肉丝，泛着生肉特有的腥白和粉红。",
+          "effect": "breath"
+        },
+        {
+          "text": "你惊恐地抬头，发现你爸和二叔不知什么时候已经站了起来。三个人死死地将你围在桌边。"
+        },
+        {
+          "speaker": "二叔",
+          "text": "吃啊。你奶奶特意留给你的。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "强忍恶心，大口吃下去",
+          "next": "eat_noodle",
+          "changes": {
+            "val": 15,
+            "unlockAchievement": "filial_piety",
+            "importantFlag": {
+              "id": "ate_the_meat",
+              "label": "吃下生肉面"
+            }
+          }
+        },
+        {
+          "text": "推脱说胃不舒服，实在吃不下",
+          "next": "refuse_noodle",
+          "changes": {
+            "val": -30,
+            "importantFlag": {
+              "id": "refused_meat",
+              "label": "拒绝吃面"
+            }
+          }
+        }
+      ]
+    },
+    "eat_noodle": {
+      "scene": "堂屋灵堂",
+      "segments": [
+        {
+          "text": "你用颤抖的手拿起筷子，挑起面条塞进嘴里。"
+        },
+        {
+          "text": "冰冷的、滑腻的触感在口腔里爆开。那块生肉被你咬破，一股浓烈的腥臭味直冲鼻腔，你甚至感觉到有什么东西在你舌头上蠕动。",
+          "effects": [
+            "shake",
+            "noise"
+          ]
+        },
+        {
+          "text": "你死死咬着牙，喉咙机械地吞咽，硬生生咽了下去。"
+        },
+        {
+          "speaker": "母亲",
+          "text": "（嘴角裂到耳根）好吃吧？乖孩子。"
+        }
+      ],
+      "next": "the_drop"
+    },
+    "refuse_noodle": {
+      "scene": "堂屋灵堂",
+      "segments": [
+        {
+          "text": "你勉强挤出笑容：“妈，我胃里发酸……”"
+        },
+        {
+          "text": "话音未落，长明灯的火苗猛地变成暗绿色。室温瞬间降到冰点。",
+          "effect": "cold"
+        },
+        {
+          "speaker": "父亲",
+          "text": "（声音空洞嘶哑）你不饿？你是不是嫌弃你奶奶？"
+        },
+        {
+          "text": "母亲冰冷刺骨的手一把捏住你的下巴，力气大得几乎要捏碎骨头。她抓起那把腥臭的面条，硬生生塞进你的喉咙。"
+        },
+        {
+          "speaker": "母亲",
+          "text": "头七的饭，活人必须吃！"
+        }
+      ],
+      "next": "the_drop"
+    },
+    "the_drop": {
+      "scene": "堂屋灵堂",
+      "segments": [
+        {
+          "text": "极度的惊恐和挣扎中，你的手剧烈一抖。"
+        },
+        {
+          "text": "“啪嗒。”"
+        },
+        {
+          "text": "一只筷子掉在了地上，滚进了八仙桌下的阴影里。"
+        },
+        {
+          "text": "周围突然死一般寂静。三双没有任何情感的眼睛齐刷刷地看向地上的筷子。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "弯腰去桌底下捡筷子",
+          "next": "the_truth",
+          "changes": {
+            "unlockAchievement": "the_truth"
+          }
+        },
+        {
+          "text": "用手抓着继续吃，绝不低头",
+          "next": "ignore_drop",
+          "changes": {
+            "val": 10,
+            "addFlag": "ignored_clue"
+          }
+        }
+      ]
+    },
+    "the_truth": {
+      "chapterTitle": "第三章：周旋",
+      "scene": {
+        "id": "under_table",
+        "name": "八仙桌下",
+        "type": "transient",
+        "description": "光线昏暗，长明灯的微光勉强照出三双黑色的老式布鞋。"
+      },
+      "ambient": "static",
+      "segments": [
+        {
+          "text": "你低下头，手摸向筷子。但在那一瞬间，你的血液彻底冻结了。",
+          "effect": "blood"
+        },
+        {
+          "text": "你看到了他们的脚。"
+        },
+        {
+          "text": "三双脚直直地踩在地上。可是……鞋尖全部是朝向后方的！"
+        },
+        {
+          "text": "他们的膝盖向后弯折，脚跟对着你。这意味着，他们刚才是以一种头颅旋转180度的反人类扭曲姿态，背对着你在盯着你吃面！",
+          "effects": [
+            "flash",
+            "shake"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": "吓得尖叫出声",
+          "next": "panic_death",
+          "changes": {
+            "val": -100
+          }
+        },
+        {
+          "text": "咬破舌尖强迫自己冷静，慢慢坐直",
+          "next": "post_reveal_vigil",
+          "changes": {
+            "importantFlag": {
+              "id": "know_the_truth",
+              "label": "发现他们非人"
+            }
+          }
+        }
+      ]
+    },
+    "ignore_drop": {
+      "chapterTitle": "第三章：盲目",
+      "scene": "堂屋灵堂",
+      "segments": [
+        {
+          "text": "直觉疯狂警告你绝对不能低头。你直接用手抓起碗里冰冷粘稠的东西塞进嘴里。"
+        },
+        {
+          "text": "他们盯着你野兽般的进食动作，脸上的皮肉缓缓放松。"
+        }
+      ],
+      "next": "post_reveal_vigil"
+    },
+    "panic_death": {
+      "isEnding": true,
+      "title": "结局：识破",
+      "type": "BAD ENDING",
+      "progress": 100,
+      "ambient": "static",
+      "achievement": "assimilated",
+      "description": "巨大的恐惧击穿了理智，你发出了变调的尖叫。当你抬起头时，三张惨白扭曲的脸已经贴在了你的鼻尖上。",
+      "closing": "“你看到了，对吧？”他们裂开嘴。骨骼碎裂的声音在堂屋里回荡。第二天，邻居发现老宅里整整齐齐地躺着四具尸体，脚尖全都朝向后方。"
+    },
+    "post_reveal_vigil": {
+      "scene": "堂屋灵堂",
+      "ambient": "none",
+      "progress": 60,
+      "segments": [
+        {
+          "text": "此时离天亮至少还有四个小时。"
+        },
+        {
+          "text": "你重新坐好。你必须装作什么都没发生，和这些披着亲人皮囊的“东西”继续熬过下半夜。"
+        },
+        {
+          "text": "你爸从供桌底下拿出一副破旧的扑克牌。"
+        },
+        {
+          "speaker": "父亲",
+          "text": "长夜漫漫，打会儿牌吧。你输了，就再吃一碗面。"
+        },
+        {
+          "text": "他们发牌的动作非常生硬，手腕不能弯曲，完全是靠小臂直直地挥动。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "强作镇定陪他们打牌",
+          "next": "play_cards",
+          "changes": {
+            "val": 10
+          }
+        },
+        {
+          "text": "找借口说去上厕所",
+          "next": "bathroom_escape",
+          "changes": {
+            "val": -20,
+            "addFlag": "suspect_flee"
+          }
+        }
+      ]
+    },
+    "play_cards": {
+      "scene": "堂屋灵堂",
+      "segments": [
+        {
+          "text": "你接过牌。牌面上沾着黏糊糊的暗红色污渍。你不敢细看。"
+        },
+        {
+          "text": "时间一分一秒过去。每一秒都是凌迟。"
+        },
+        {
+          "text": "更可怕的是，你发现刚才吃下去的东西，开始在你的胃里缓慢蠕动、攀爬，似乎想要顺着食道钻出来。"
+        },
+        {
+          "speaker": "母亲",
+          "text": "（突然凑近，死死盯着你的胃）你肚子里有声音。它在叫妈妈呢。"
+        }
+      ],
+      "choices": [
+        {
+          "text": "掐住肚子，憋住呕吐的冲动",
+          "next": "hold_vomit",
+          "changes": {
+            "val": 10
+          }
+        },
+        {
+          "text": "实在忍不住，捂着嘴冲向厕所",
+          "next": "bathroom_escape",
+          "changes": {
+            "val": -30,
+            "addFlag": "suspect_flee"
+          }
+        }
+      ]
+    },
+    "hold_vomit": {
+      "scene": "堂屋灵堂",
+      "ambient": "static",
+      "segments": [
+        {
+          "text": "你用大拇指死死掐住虎口，强压下那股令人绝望的生理反胃。"
+        },
+        {
+          "text": "只要不吐出来，在他们眼里你就还是同类。"
+        },
+        {
+          "text": "墙上的挂钟终于指到了凌晨五点。窗外隐约透出了一丝极其微弱的青灰色亮光。"
+        }
+      ],
+      "routes": [
+        {
+          "condition": "val <= 0",
+          "next": "panic_death"
+        },
+        {
+          "condition": "default",
+          "next": "morning_comes"
+        }
+      ]
+    },
+    "bathroom_escape": {
+      "scene": {
+        "id": "bathroom",
+        "name": "院角卫生间",
+        "type": "major",
+        "description": "灯泡发出滋滋的电流声，忽明忽暗。镜子上布满了水渍。"
+      },
+      "ambient": "static",
+      "segments": [
+        {
+          "text": "你反锁上生锈的插销，扑到马桶边疯狂呕吐。"
+        },
+        {
+          "text": "吐出来的全是黑色的长发和带着腥臭的指甲盖。你瘫坐在地，大口喘息。",
+          "effects": [
+            "blur",
+            "shake"
+          ]
+        },
+        {
+          "text": "这时，门外传来了声音。"
+        },
+        {
+          "text": "“咚。咚。咚。”非常有规律的三下。那是某种沉重的圆柱体砸在门板上的闷响，像是人的天灵盖。"
+        },
+        {
+          "speaker": "父亲",
+          "text": "（声音隔着门板透出阴寒）开门。牌还没打完。"
+        }
+      ],
+      "routes": [
+        {
+          "condition": "val <= 20",
+          "next": "door_break"
+        },
+        {
+          "condition": "default",
+          "next": "escape_window"
+        }
+      ]
+    },
+    "door_break": {
+      "isEnding": true,
+      "title": "结局：无处可逃",
+      "type": "BAD ENDING",
+      "progress": 100,
+      "ambient": "static",
+      "description": "你的伪装度太低，他们已经彻底失去了耐心。木门发出撕裂声，插销被撞飞。三个身影以四肢着地的反关节姿态爬了进来。",
+      "closing": "你在角落里缩成一团，看着那三张倒悬的脸越逼越近。你其实没能逃脱，在这个没有尽头的头七之夜，你注定要和他们永远留在一起。"
+    },
+    "escape_window": {
+      "isEnding": true,
+      "title": "结局：险死还生",
+      "type": "NORMAL ENDING",
+      "progress": 100,
+      "ambient": "static",
+      "description": "门外的撞击越来越剧烈，你踩着水箱，硬生生把自己从狭小的换气窗挤了出去。玻璃划破了手臂，但你根本感觉不到痛。",
+      "closing": "你连滚带爬地逃上公路，跑了半个多小时直到拦下一辆早班货车。你活下来了，但你再也没有回过那个村子。每当午夜梦回，你总觉得胃里还有什么东西在隐隐蠕动。",
+      "achievement": "midnight_run"
+    },
+    "morning_comes": {
+      "isEnding": true,
+      "title": "结局：熬过长夜",
+      "type": "TRUE ENDING",
+      "progress": 100,
+      "ambient": "none",
+      "achievement": "survive_night",
+      "description": "第一缕晨光照进堂屋时，坐在桌边的三个“人”突然停止了动作。他们的皮肤迅速干瘪，像泄了气的皮球般瘫倒在椅子上，变回了僵硬冰冷的尸体。",
+      "closing": "你呆坐在满是冷汗的椅子上。你熬过了头七最凶险的时辰。你靠着常人无法想象的隐忍活了下来，但你知道，经过这一夜，你身体里有些作为“活人”的部分，也跟着死去了。"
+    }
+  }
+}
